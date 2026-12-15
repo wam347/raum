@@ -12,7 +12,8 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 
 | | m² |
 |---|---|
-| 4 Fachräume je 110,25 m² | 441,0 |
+| 4 große Fachräume je 110,25 m² (32 PCs) | 441,0 |
+| Fachraum 5 (24 PCs) | 74,8 |
 | Kombiraum Klasse (70,0) und Freiarbeit (52,5) | 122,5 |
 | Freiarbeit am Serverraum | 29,6 |
 | 2 Gruppenräume | 30,1 |
@@ -20,9 +21,9 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | Verteilerraum Schulnetz | 7,7 |
 | Werkstatt, Lager | 40,2 |
 | Teamraum Lehrkräfte | 25,2 |
-| **Nutzfläche** | **747,9** |
+| **Nutzfläche** | **822,7** |
 | Flure, Eingang, WC, Technik | 245,9 |
-| **Grundfläche ohne Wände** | **993,8** |
+| **Grundfläche ohne Wände** | **1.068,6** |
 
 ## Fassungen
 
@@ -35,5 +36,6 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | `v5-verteilerraum.html` | Eigener Raum für das Schulnetz, Fachräume 118 m² |
 | `v6-fachraeume-110m2.html` | Fachräume 110 m², Lehrertisch gegenüber der Tür, Flächen neu gerechnet |
 | `v7-kombiraum.html` | Kombiraum für Klasse und Freiarbeit statt zwei Klassenzimmern, Terrasse |
+| `v8-fachraum-5.html` | Fachraum 5 mit 24 PCs statt Terrasse |
 
 Ideenskizze zur Bedarfsklärung, keine genehmigungsfähige Planung.
