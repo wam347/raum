@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Neubau IT-Bereich</title>
+<meta name="claude:search" content="Bauvorschlag für den IT-Bereich einer Berufsschule als drehbares 3D-Modell und bemaßter Grundriss. Zeigt vier integrierte Fachräume, zwei Klassenzimmer, Freiarbeitsfläche, Schülerserverraum und Nebenräume. Räume lassen sich antippen und anfliegen, die Erweiterung um einen fünften Fachraum lässt sich einblenden. Petrolfarbene Bühne mit weißem Architekturmodell.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2024);--ink:light-dark(#12282c,#e8f0ef);--soft:light-dark(#4c6266,#a9bdbf);--rule:light-dark(#cfd9d9,#2b464b);--hot:light-dark(#b93a17,#ff9468)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed","DIN Condensed",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:30px;margin-bottom:16px}p{max-width:66ch;margin:0 0 12px}
+.in{max-width:1240px;margin:auto;padding-inline:16px}.band{padding-block:40px}
+button{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #f5bd3d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:#0d5560;color:#fff;padding-top:22px}
+#top h1{font-size:clamp(32px,5vw,48px)}#top p{margin:8px 0 14px;color:#d8eaec}
+#stage{position:relative;height:min(60vh,640px);height:min(60svh,640px)}
+#stage canvas{display:block;width:100%;height:100%;outline:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.bar button{background:#0a434c;color:#fff;border:1px solid #4b8a93;border-radius:4px;padding:0 13px}
+.bar button[aria-pressed=true]{background:#fff;color:#0a434c;border-color:#fff}
+#info{background:#0a434c;padding-block:14px;min-height:104px}#info b{font-size:20px}#info p{margin:2px 0 0;color:#d8eaec}
+</style>
+<header id="top"><div class="in"><h1>Vier Fachräume um eine offene Mitte</h1>
+<p>Bauvorschlag für den IT-Bereich auf einer Ebene. Ziehen dreht das Modell, zwei Finger zoomen, Antippen zeigt den Raum.</p></div>
+<div id="stage"><div id="wait">Das 3D-Modell wird geladen …</div></div>
+<div class="in"><div class="bar" id="views"></div></div>
+<div id="info" aria-live="polite"><div class="in" id="infot"></div></div></header>
+
+<style>#plan svg{display:block;width:100%;min-width:940px;height:auto}#plan .scroll{overflow-x:auto;margin-top:8px}
+#plan text{font-family:Barlow,system-ui,sans-serif;fill:var(--ink)}.hint{color:var(--soft)}</style>
+<section class="band" id="plan"><div class="in"><h2>Grundriss</h2>
+<p class="hint">Maße in Metern, ohne Wandstärken. Norden ist oben. Auf dem Handy seitlich schieben.</p>
+<div class="scroll" tabindex="0" aria-label="Grundriss, seitlich verschiebbar"><svg id="svg" role="img" aria-label="Grundriss: oben vier Fachräume, in der Mitte der Flur, unten Klassenzimmer, Freiarbeit, Serverraum und Nebenräume"></svg></div></div></section>
+
+<style>#rooms{border-top:1px solid var(--rule)}#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--rule)}
+#list b{font-weight:600}#list span{grid-column:1;color:var(--soft)}#list i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;grid-row:1;grid-column:2}
+#list li:last-child{font-size:20px;border:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 56px}
+.two ul{margin:0;padding-left:20px}.two li{margin-bottom:10px}</style>
+<section class="band" id="rooms"><div class="in two"><div><h2 id="sumh"></h2><ul id="list"></ul></div>
+<div><h2>Warum diese Anordnung</h2><ul>
+<li><b>Fachräume nach Norden:</b> wenig Blendung auf den Bildschirmen und weniger Sonnenwärme zu 32 PCs.</li>
+<li><b>Freiarbeit in der Mitte:</b> offen zum Flur, von Fachräumen, Flur und Teamraum einsehbar.</li>
+<li><b>Serverraum innen:</b> keine Sonne, kurze Wege zu den Fachräumen, durch Glas sichtbar.</li>
+<li><b>Verteilerraum getrennt:</b> Schüler arbeiten an SV1–8, ohne an die Übergabe zum Schulnetz zu kommen.</li>
+<li><b>Werkstatt am Aufzug:</b> Schränke und Laptopwagen rollen ohne Umweg an ihren Platz.</li>
+<li><b>Erweiterung im Westen:</b> Fachraum 5 lässt sich anbauen, wenn Flurende und Leerrohre darauf vorbereitet sind.</li></ul></div></div></section>
+
+<style>#open{background:#f5bd3d;color:#1c1a10}#open li::marker{font-weight:600}</style>
+<section class="band" id="open"><div class="in"><h2>Mit den Planern klären</h2><div class="two"><ul>
+<li>Rettungswege: Ausgänge an beiden Flurenden, offene Freiarbeit am Flur</li>
+<li>Barrierefreiheit: Gangbreiten und mindestens ein angepasster Platz je Fachraum</li>
+<li>Kühlung, Stromkreise und Bodenlast für acht Serverschränke</li></ul><ul>
+<li>Schallschutz zwischen Serverraum, Teamraum und Freiarbeit</li>
+<li>Zahl der WCs, Lage der Treppen und Geschoss im Gesamtgebäude</li>
+<li>Blendschutz im Süden, Lüftung aller Räume</li></ul></div>
+<p>Dies ist eine Ideenskizze zur Bedarfsklärung, keine genehmigungsfähige Planung. Alle Größen sind Schätzwerte.</p></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const $=s=>document.querySelector(s),N=9.4,S=12.4,M=16.7,E=21.15,L=48;
+const de=(n,k=0)=>n.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k});
+const C={ifu:'#f5bd3d',kz:'#f08a64',frei:'#8fd0b4',srv:'#e2573a',neb:'#b9c7c9',flur:'#eef2f1',ext:'#f9dd9a'};
+// id, Name, Kurzname, x, z, Breite, Tiefe, Art, Text
+const R=[0,1,2,3].map(i=>['ifu'+(i+1),'Fachraum '+(i+1),'IFU '+(i+1),i*12,0,12,N,'ifu','32 feste PC-Plätze an 8 Inseln, also ein Team je Serverschrank. Dazu eine Laborinsel zum Stehen und 1 m breite Quergänge.']).concat([
+['kz1','Klassenzimmer 1','KZ 1',0,S,8,E-S,'kz','32 Plätze für allgemeinbildende Fächer, Strom und WLAN für Laptops.'],
+['kz2','Klassenzimmer 2','KZ 2',8,S,8,E-S,'kz','32 Plätze, dient auch als Ausweichraum für Laptopunterricht.'],
+['g1','Gruppenraum 1','G 1',16,S,3.5,4.375,'frei','6 Plätze, verglast zur Freiarbeit.'],
+['g2','Gruppenraum 2','G 2',16,S+4.375,3.5,4.375,'frei','6 Plätze, verglast zur Freiarbeit, mit Fenster nach Süden.'],
+['frei','Freiarbeit','Freiarbeit',19.5,S,10.5,E-S,'frei','Offen zum Flur, Tageslicht von Süden. 20 Tischplätze und eine Sitzecke.'],
+['srv','Schülerserverraum','Server',30,S,7,M-S,'srv','Platz für die Schränke SV1–8 mit Arbeitsgängen vorn und hinten, Glas zum Flur und zur Freiarbeit.'],
+['vt','Verteilerraum','VT',37,S,1.9,M-S,'neb','Verteilerschrank und Übergabe zum Schulnetz. Nur für Lehrkräfte.'],
+['team','Teamraum Lehrkräfte','Team',30,M,5.6,E-M,'neb','6 Arbeitsplätze mit Blick in die Freiarbeit.'],
+['lag','Lager und Laptopwagen','Lager',35.6,M,3.3,E-M,'neb','Ladeplatz für Laptopwagen, Zugang über die Werkstatt.'],
+['wk','Werkstatt und Vorbereitung','Werkstatt',38.9,S,2.9,E-S,'neb','Werkbank und Regale, nah am Aufzug.'],
+['tr','Treppe, Aufzug, WC','Treppe',41.8,S,6.2,E-S,'flur','Nur Platzhalter, nicht in der Raumsumme enthalten. Zahl und Lage legt die Gesamtplanung fest.']]);
+const X=['ifu5','Fachraum 5 (Erweiterung)','IFU 5',-12,0,12,N,'ext','Reserve für Elektro, Techniker oder weitere Klassen. Nicht in der Raumsumme enthalten.'];
+const area=r=>r[5]*r[6],by=id=>R.find(r=>r[0]==id);
+
+// Möbel: [Farbe, x, y, z, Breite, Höhe, Tiefe]
+const W='#ffffff',DK='#24393d',WD='#e6cfa6',GR='#8a9a9d',B=[];
+const b=(c,x,y,z,w,h,d)=>B.push([c,x,y,z,w,h,d]);
+const chair=(x,z)=>{b('#3f7f89',x-.22,.4,z-.22,.44,.08,.44)};
+const ifu=(x0,o)=>{b(DK,x0+.1,.7,2.6,.08,1.1,4.2);b(WD,x0+1.3,.7,6.2,.8,.05,1.6);
+ for(let c=0;c<3;c++)for(let r=0;r<3;r++){const x=x0+3.2+c*3.2,z=.1+r*3.4;
+  if(c==2&&r==2){b(GR,x+.2,0,z+.1,1.2,.95,2.2);b(WD,x+.1,.95,z,1.4,.06,2.4);continue}
+  b(W,x,.7,z,1.6,.05,2.4);b(GR,x+.75,0,z+.2,.1,.7,2);
+  for(const t of[.6,1.8]){b(DK,x+.5,.82,z+t-.28,.04,.34,.56);b(DK,x+1.06,.82,z+t-.28,.04,.34,.56);chair(x-.35,z+t);chair(x+1.95,z+t)}}};
+for(let i=0;i<4;i++)ifu(i*12);
+const base=B.length;ifu(-12);const extB=B.splice(base);
+for(const x0 of[0,8]){b(DK,x0+.1,.7,S+2.4,.08,1.1,4);b(WD,x0+.8,.7,S+6.6,.6,.05,1.4);
+ for(let c=0;c<4;c++)for(let r=0;r<4;r++){const x=x0+2.1+c*1.5,z=S+.75+r*2.05;b(WD,x,.7,z,.55,.05,1.3);chair(x+.85,z+.35);chair(x+.85,z+.95)}}
+for(const z of[S+1.3,S+5.7]){b(WD,17,.7,z,.9+.5,.05,1.9);for(const t of[.35,.95,1.55]){chair(16.7,z+t);chair(18.7,z+t)}}
+for(const[x,z]of[[21,14],[24.2,14],[27.4,14],[21,17],[24.2,17]]){b(W,x,.7,z,1.4,.05,1.4);chair(x+.7,z-.3);chair(x+.7,z+1.7);chair(x-.3,z+.7);chair(x+1.7,z+.7)}
+b('#0d7c7c',26.9,0,20,2.6,.45,.8);b('#0d7c7c',26.9,.45,20.6,2.6,.4,.2);b('#0d7c7c',26.9,0,17.3,2.6,.45,.8);b(WD,27.5,0,18.8,1.4,.35,.6);
+for(let i=0;i<8;i++){b(DK,31+i*.62,0,S+1.65,.6,2,1);b('#f5bd3d',31.1+i*.62,1.5,S+1.62,.4,.1,.03)}
+b(DK,37.5,0,S+1.6,.8,2,1);
+for(const z of[17.3,19]){b(WD,31.4,.7,z,2.9,.05,1.3);for(const t of[.5,1.45,2.4])chair(31.4+t,z<18?z-.25:z+1.55)}
+b(GR,38.3,0,17.2,.5,1.8,1.6);b(W,35.9,0,20,.7,1.05,.6);b(W,36.9,0,20,.7,1.05,.6);
+b(WD,39,.85,13.6,.8,.06,4);b(GR,39,0,13.7,.7,.85,3.8);b(GR,41.2,0,17,.5,1.9,3.6);
+for(let i=0;i<10;i++)b('#cfd8d8',42.2+i*.3,0,17.4,.3,.15*(i+1),1.4);
+b('#93a5a8',45.8,0,17.2,1.9,1.6,1.9);b(W,42.2,0,20.4,5.4,1.6,.06);
+
+// Wände: x1,z1,x2,z2,Art(s=massiv,g=Glas,w=Fenster),Türen [Mitte, Breite]
+const P=[[0,0,L,0,'w'],[0,E,L,E,'w'],[0,0,0,E,'s',[[10.9,2]]],[L,0,L,E,'s',[[10.9,2]]],
+[12,0,12,N,'s'],[24,0,24,N,'s'],[36,0,36,N,'s'],[0,N,L,N,'g',[[1.2,1.1],[13.2,1.1],[25.2,1.1],[37.2,1.1]]],
+[0,S,16,S,'g',[[1.2,1.1],[9.2,1.1]]],[16,S,19.5,S,'g'],[30,S,37,S,'g',[[36.3,1]]],[37,S,41.8,S,'s',[[37.9,1],[40.6,1.4]]],[41.8,S,L,S,'s',[[44.6,3.4]]],
+[8,S,8,E,'s'],[16,S,16,E,'s'],[19.5,S,19.5,E,'g',[[16,1],[17.6,1]]],[16,S+4.375,19.5,S+4.375,'s'],
+[30,S,30,M,'g'],[30,M,30,E,'g',[[17.4,1]]],[30,M,38.9,M,'s'],[35.6,M,35.6,E,'s'],[37,S,37,M,'s'],[38.9,S,38.9,E,'s',[[19.2,1.2]]],[41.8,S,41.8,E,'s']];
+const XP=[[-12,0,0,0,'w'],[-12,0,-12,S,'s',[[10.9,2]]],[-12,N,0,N,'g',[[-10.8,1.1]]],[-12,S,0,S,'s']];
+const cut=p=>{const[x1,z1,x2,z2,k,d=[]]=p,v=x1==x2;let a=v?z1:x1,o=[];const e=v?z2:x2;
+ for(const[m,w]of[...d].sort((p,q)=>p[0]-q[0])){o.push([a,m-w/2]);a=m+w/2}o.push([a,e]);
+ return o.filter(s=>s[1]-s[0]>.01).map(([s,t])=>v?[x1,s,x1,t,k]:[s,z1,t,z1,k])};
+
+// Infofeld und Raumliste
+const tell=r=>{$('#infot').innerHTML=r?`<b>${r[1]}</b> · ${de(area(r))} m²<p>${r[8]}</p>`:`<b>Überblick</b><p>${innerWidth<700?'Vorn im Modell liegt Westen, links Norden.':'Links im Modell liegt Westen, hinten Norden.'} Die Wände sind auf 1,60 m gekürzt, damit die Räume einsehbar bleiben.</p>`};
+tell();
+{const a=ids=>ids.reduce((s,i)=>s+area(by(i)),0),rows=[['4 Fachräume','je 12 × 9,40 m, 32 Plätze',a(['ifu1','ifu2','ifu3','ifu4'])],['2 Klassenzimmer','je 8 × 8,75 m, 32 Plätze',a(['kz1','kz2'])],['Freiarbeit und 2 Gruppenräume','20 Tischplätze, Sitzecke, 2 × 6 Plätze',a(['frei','g1','g2'])],['Schülerserverraum','8 Schränke',a(['srv'])],['Verteilerraum','Übergabe zum Schulnetz',a(['vt'])],['Werkstatt, Vorbereitung, Lager','mit Laptopwagen',a(['wk','lag'])],['Teamraum Lehrkräfte','6 Arbeitsplätze',a(['team'])]],t=rows.reduce((s,r)=>s+r[2],0);
+$('#sumh').textContent=`Rund ${de(Math.round(t/10)*10)} m² Nutzfläche`;
+$('#list').innerHTML=rows.map(r=>`<li><b>${r[0]}</b><i>${de(r[2])} m²</i><span>${r[1]}</span></li>`).join('')+`<li><b>Summe</b><i>${de(t)} m²</i></li>`;}
+
+// Grundriss
+{let h='';const f=(n)=>+n.toFixed(2),rect=(x,z,w,d,a)=>`<rect x="${f(x)}" y="${f(z)}" width="${f(w)}" height="${f(d)}" ${a}/>`;
+const tx=(x,z,t,s,a='')=>`<text x="${x}" y="${z}" font-size="${s}" text-anchor="middle" ${a}>${t}</text>`;
+h+=rect(0,0,L,E,`fill="${C.flur}"`);
+for(const r of R)h+=rect(r[3],r[4],r[5],r[6],`fill="${C[r[7]]}"`);
+for(const[c,x,y,z,w,q,d]of B)if(y<1.2)h+=rect(x,z,w,d,`fill="${c==W?'#fff':c}" fill-opacity=".75" stroke="#12282c" stroke-width=".025"`);
+for(const p of P)for(const[a,c,e,g,k]of cut(p))h+=`<path d="M${a} ${c}L${e} ${g}" stroke="${k=='g'?'#1f8fa3':'#12282c'}" stroke-width="${k=='g'?.12:p[0]==0&&p[2]==L||k=='w'?.3:.2}"/>`;
+h+=`<path d="M0 0H-5.2M0 ${N}H-5.2M0 ${S}H-5.2" stroke="var(--ink)" stroke-width=".08" stroke-dasharray=".4 .3"/>`+tx(-2.9,4.3,'Erweiterung',.85)+tx(-2.9,5.5,'Fachraum 5',.85);
+const lab=(x,z,t,a,s=.95)=>{const w=Math.max(t.length*s*.56,3)+.4;return rect(x-w/2,z-s*1.05,w,s*2.45,'rx=".15" fill="#fff" fill-opacity=".94"')+tx(x,z,t,s,'style="fill:#12282c;font-weight:600"')+tx(x,z+s*1.08,a,s*.9,'style="fill:#12282c"')};
+const one=(x,z,t,s)=>{const w=t.length*s*.53+.3;return rect(x-w/2,z-s*.68,w,s*1.36,'rx=".12" fill="#fff" fill-opacity=".95"')+tx(x,z+s*.34,t,s,'style="fill:#12282c;font-weight:600"')};
+const at={kz1:[4,S+4.475,.64],kz2:[12,S+4.475,.64],frei:[24.75,16.15,.8],srv:[33.5,S+.85,.72],tr:[44.9,15.4,.72]};
+for(const r of R){const c=r[3]+r[5]/2,m=r[4]+r[6]/2,q=de(area(r))+' m²',u=r[7]=='ifu'?[c+.8,3,.74]:at[r[0]];
+ if(u)h+=one(u[0],u[1],(r[0]=='srv'?'Serverraum':r[0]=='tr'?'Treppe, WC':r[1])+', '+q,u[2]);else if(r[0]!='vt')h+=lab(c,m,r[0]=='team'?'Teamraum':r[2],q,r[0]=='wk'?.52:r[5]<4?.66:.75)}
+h+=tx(37.95,15.9,'VT 8',.62,'style="fill:#12282c;font-weight:600"')+tx(24,11.25,'Flur, 3 m breit',.95,'style="fill:#12282c"');
+h+=tx(-1.3,11.2,'Ausgang',.8)+tx(49.9,11.2,'Ausgang',.8);
+const dim=(a,e,z)=>`<path d="M${a} ${z}H${e}M${a} ${z-.35}v.7M${e} ${z-.35}v.7" stroke="var(--soft)" stroke-width=".06"/>`+tx((a+e)/2,z+(z<0?-.4:1.05),de(e-a,2),.8);
+for(let i=0;i<4;i++)h+=dim(i*12,i*12+12,-1);
+[0,8,16,19.5,30,38.9,41.8,48].forEach((x,i,A)=>{if(i)h+=dim(A[i-1],x,E+1)});h+=dim(0,48,E+3.2);
+[[0,N],[N,S],[S,E]].forEach(([a,e])=>{h+=`<path d="M52.6 ${a}V${e}M52.25 ${a}h.7M52.25 ${e}h.7" stroke="var(--soft)" stroke-width=".06"/><text x="53.1" y="${(a+e)/2+.3}" font-size=".8">${de(e-a,2)}</text>`});
+h+=`<path d="M-4 -2.8l.9 2.4-.9-.6-.9.6z" fill="var(--ink)"/>`+tx(-2.5,-1.3,'N',1.1,'font-weight="600"');
+const s=$('#svg');s.setAttribute('viewBox','-5.6 -3.2 61.4 29.4');s.setAttribute('fill','none');s.innerHTML=h}
+
+// 3D
+try{const st=$('#stage'),T=THREE,re=new T.WebGLRenderer({antialias:true});re.setPixelRatio(Math.min(devicePixelRatio,2));re.outputEncoding=T.sRGBEncoding;
+re.shadowMap.enabled=true;re.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene();sc.background=new T.Color('#0d5560');const cam=new T.PerspectiveCamera(36,1,.5,400);
+sc.add(new T.HemisphereLight(0xffffff,0xb9cfd0,.62));const sun=new T.DirectionalLight(0xfff3dc,.62);sun.position.set(2,45,50);sun.target.position.set(20,0,10);sc.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-42,right:38,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;
+const mat=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:new T.Color(c).convertSRGBToLinear()},o));
+const box=new T.BoxGeometry(1,1,1),main=new T.Group(),ext=new T.Group();ext.visible=false;sc.add(main,ext);
+const put=(A,g)=>{const m={};for(const q of A)(m[q[0]]=m[q[0]]||[]).push(q);for(const c in m){const gl=c=='glas',I=new T.InstancedMesh(box,gl?mat('#a9e3ec',{transparent:true,opacity:.38,depthWrite:false}):mat(c),m[c].length),o=new T.Object3D;
+ m[c].forEach(([,x,y,z,w,h,d],i)=>{o.position.set(x+w/2,y+h/2,z+d/2);o.scale.set(w,h,d);o.updateMatrix();I.setMatrixAt(i,o.matrix)});I.castShadow=!gl;I.receiveShadow=!gl;I.frustumCulled=false;g.add(I)}};
+const wall=A=>A.flatMap(cut).flatMap(([x,z,e,f,k])=>{const v=x==e,t=k=='g'?.07:.2,m=(c,y,h,u=t)=>[c,v?x-u/2:x,y,v?z:z-u/2,v?u:e-x,h,v?f-z:u];
+ return k=='s'?[m('#f7f9f8',0,1.6)]:k=='g'?[m('glas',0,1.55),m('#24393d',1.55,.06)]:[m('#f7f9f8',0,.85),m('glas',.85,.7,.06),m('#24393d',1.55,.06)]});
+put(B.concat(wall(P)),main);put(extB.concat(wall(XP)),ext);
+const pick=[],floor=(r,g)=>{const m=new T.Mesh(box,mat(C[r[7]]));m.scale.set(r[5],.1,r[6]);m.position.set(r[3]+r[5]/2,-.05,r[4]+r[6]/2);m.receiveShadow=true;m.userData.r=r;g.add(m);pick.push(m)};
+R.forEach(r=>floor(r,main));floor(X,ext);
+const slab=(x,z,w,d,y,c,g)=>{const m=new T.Mesh(box,mat(c));m.scale.set(w,.1,d);m.position.set(x+w/2,y,z+d/2);m.receiveShadow=true;g.add(m)};
+slab(0,N,L,3,-.05,C.flur,main);slab(-12,N,12,3,-.05,C.flur,ext);slab(-.6,-.6,L+1.2,E+1.2,-.16,'#d9e1e0',main);slab(-12.6,-.6,12,S+1.2,-.16,'#d9e1e0',ext);
+const g0=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.2}));g0.rotation.x=-Math.PI/2;g0.position.y=-.22;g0.receiveShadow=true;sc.add(g0);
+const sp=[],label=(r,g)=>{if(r[0]=='vt')return;const c=document.createElement('canvas'),q=c.getContext('2d'),F='600 44px Barlow,system-ui,sans-serif';q.font=F;c.width=q.measureText(r[2]).width+36;c.height=64;q.font=F;q.fillStyle='#0a343b';q.fillRect(0,0,c.width,64);q.fillStyle='#fff';q.textBaseline='middle';q.fillText(r[2],18,34);
+ const t=new T.CanvasTexture(c);t.minFilter=T.LinearFilter;t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,sizeAttenuation:false,depthTest:false}));s.userData={a:c.width/64,r};s.position.set(r[3]+r[5]/2,2.6,r[4]+r[6]/2);g.add(s);sp.push(s)};
+const ct=new T.OrbitControls(cam,re.domElement);ct.maxPolarAngle=1.42;ct.minDistance=5;ct.maxDistance=170;
+let due=0;const draw=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const far=cam.aspect<1&&cam.position.distanceTo(ct.target)>50;sp.forEach(s=>s.visible=!far||!['lag','wk','team','g1','g2'].includes(s.userData.r[0]));re.render(sc,cam)})};ct.addEventListener('change',draw);
+let fly=0;const go=(p,t)=>{cancelAnimationFrame(fly);const a=cam.position.clone(),e=ct.target.clone(),P1=new T.Vector3(...p),T1=new T.Vector3(...t),n=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700,t0=performance.now();
+ const f=now=>{let k=Math.min(1,Math.max(0,(now-t0)/n));if(n==1)k=1;const s=k*k*(3-2*k);cam.position.lerpVectors(a,P1,s);ct.target.lerpVectors(e,T1,s);ct.update();draw();if(k<1)fly=requestAnimationFrame(f)};f(t0)};
+ct.addEventListener('start',()=>cancelAnimationFrame(fly));
+// Abstand so wählen, dass das ganze Gebäude ins Bild passt
+const fit=(dir,g)=>{const x0=ext.visible?-12:0,c=new T.Vector3((x0+L)/2,0,E/2),d=new T.Vector3(...dir).normalize(),q=new T.PerspectiveCamera(36,cam.aspect,.5,400);let k=20;
+ for(;k<165;k+=1.5){q.position.copy(c).addScaledVector(d,k);q.lookAt(c);q.updateMatrixWorld();let ok=1;for(const x of[x0,L])for(const z of[0,E]){const v=new T.Vector3(x,1,z).project(q);if(Math.abs(v.x)>.97||Math.abs(v.y)>.9)ok=0}if(ok)break}
+ const p=c.clone().addScaledVector(d,k);g?go(p.toArray(),c.toArray()):(cam.position.copy(p),ct.target.copy(c),ct.update())};
+const all=()=>cam.aspect<1?[-1,1.7,.3]:[-.45,.85,1];
+const V=[['Gesamt',()=>{tell();fit(all(),1)}],['Von oben',()=>{tell();fit(cam.aspect<1?[-.02,1,0]:[0,1,.02],1)}],
+['Fachraum',()=>{tell(by('ifu2'));go([13.5,9,19],[18,.4,4.6])}],['Freiarbeit',()=>{tell(by('frei'));go([24,10,32],[24,.4,16.5])}],['Serverraum',()=>{tell(by('srv'));go([30.5,7,4],[33.8,.8,14.6])}]];
+const vw=$('#views');V.forEach(([n,f])=>{const e=document.createElement('button');e.textContent=n;e.onclick=f;vw.append(e)});
+const xb=document.createElement('button');xb.textContent='Fachraum 5 anbauen';xb.setAttribute('aria-pressed','false');xb.onclick=()=>{ext.visible=!ext.visible;xb.setAttribute('aria-pressed',ext.visible);fit(all(),1);tell(ext.visible?X:0)};vw.append(xb);
+let dn;const cv=re.domElement;cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8)return;const q=cv.getBoundingClientRect(),y=new T.Raycaster();y.setFromCamera({x:(e.clientX-q.left)/q.width*2-1,y:1-(e.clientY-q.top)/q.height*2},cam);const h=y.intersectObjects(pick.filter(m=>m.parent.visible))[0];if(h)tell(h.object.userData.r)});
+let first=1;const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;re.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const u=20/h*2*Math.tan(Math.PI/10);sp.forEach(s=>s.scale.set(s.userData.a*u,u,1));if(first){fit(all());first=0}draw()};
+$('#wait').remove();st.append(cv);const ro=new ResizeObserver(size);ro.observe(st);
+const lb=()=>{R.forEach(r=>label(r,main));label(X,ext);size()};
+(document.fonts?document.fonts.load('600 44px Barlow'):Promise.resolve()).then(lb,lb);
+}catch(e){console.error(e);const w=$('#wait');if(w)w.textContent='Das 3D-Modell kann hier nicht angezeigt werden. Der Grundriss darunter zeigt dieselben Räume.'}
+}</script></body></html>
