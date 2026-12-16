@@ -13,17 +13,18 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | | m² |
 |---|---|
 | 4 große Fachräume je 90,1 m² (32 PCs) | 360,5 |
-| Fachraum 5 (24 PCs) | 74,8 |
+| Fachraum 5 (32 PCs) | 70,0 |
 | Kombiraum Klasse (70,0) und Freiarbeit (52,5) | 122,5 |
 | Freiarbeit am Serverraum | 35,2 |
+| Freiarbeit West | 19,3 |
 | 2 Gruppenräume | 30,1 |
 | Schülerserverraum | 58,7 |
-| Verteilerraum Schulnetz | 7,7 |
-| Werkstatt, Lager | 40,2 |
-| Teamraum Lehrkräfte | 25,2 |
-| **Nutzfläche** | **754,9** |
-| Flure, Eingang, WC, Technik | 250,8 |
-| **Grundfläche ohne Wände** | **1.005,7** |
+| Verteilerraum Schulnetz | 8,0 |
+| Werkstatt, Lager | 40,3 |
+| Teamraum Lehrkräfte | 29,0 |
+| **Nutzfläche** | **773,5** |
+| Flure, Eingang, WC, Technik | 221,9 |
+| **Grundfläche ohne Wände** | **995,4** |
 
 ## Fassungen
 
@@ -38,5 +39,6 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | `v7-kombiraum.html` | Kombiraum für Klasse und Freiarbeit statt zwei Klassenzimmern, Terrasse |
 | `v8-fachraum-5.html` | Fachraum 5 mit 24 PCs statt Terrasse |
 | `v9-serverraum-rundum-90m2.html` | Serverschränke auch von hinten erreichbar, Fachräume 90 m² mit 1,60-m-Tischen |
+| `v10-rechteck.html` | Gebäude als glattes Rechteck, Fachraum 5 mit 32 PCs, Freiarbeit West |
 
 Ideenskizze zur Bedarfsklärung, keine genehmigungsfähige Planung.
