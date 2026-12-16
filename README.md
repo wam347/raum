@@ -20,7 +20,7 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | 2 Gruppenräume | 30,1 |
 | Schülerserverraum | 58,7 |
 | Verteilerraum Schulnetz | 8,0 |
-| Werkstatt, Lager | 40,3 |
+| Werkstatt und Lager (ein Raum) | 40,3 |
 | Teamraum Lehrkräfte | 29,0 |
 | **Nutzfläche** | **773,5** |
 | Flure, Eingang, WC, Technik | 221,9 |
@@ -40,5 +40,6 @@ Entwürfe für den IT-Bereich im Schulneubau: 3D-Modell, bemaßter Grundriss und
 | `v8-fachraum-5.html` | Fachraum 5 mit 24 PCs statt Terrasse |
 | `v9-serverraum-rundum-90m2.html` | Serverschränke auch von hinten erreichbar, Fachräume 90 m² mit 1,60-m-Tischen |
 | `v10-rechteck.html` | Gebäude als glattes Rechteck, Fachraum 5 mit 32 PCs, Freiarbeit West |
+| `v11-werkstatt-lager.html` | Werkstatt und Lager als ein Raum |
 
 Ideenskizze zur Bedarfsklärung, keine genehmigungsfähige Planung.

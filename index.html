@@ -52,7 +52,7 @@ button{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;cursor:pointer}
 <li><b>Schränke frei im Raum:</b> Zwei Reihen mit Gang dahinter, jeder Schrank ist von vorn und hinten erreichbar. Besprechung und Schrauben finden am großen Tisch statt.</li>
 <li><b>Kombiraum statt Klassenzimmer:</b> Offen ist er eine große Freiarbeitsfläche. Mit geschlossener Glaswand läuft im Klassenteil Unterricht und daneben leise Freiarbeit.</li>
 <li><b>Fachraum 5 kompakt:</b> ebenfalls 32 PCs, aber auf 70 m² mit schmaleren Gängen.</li>
-<li><b>Glattes Rechteck:</b> Werkstatt, Lager und Freiarbeit West füllen die Lücken zwischen den Fachräumen. Das spart Außenwand und vermeidet Ecken.</li>
+<li><b>Glattes Rechteck:</b> Werkstatt und Freiarbeit West füllen die Lücken zwischen den Fachräumen. Das spart Außenwand und vermeidet Ecken.</li>
 <li><b>PC-Reihen an den Wänden:</b> Aus der Raummitte sieht die Lehrkraft fast alle Bildschirme. Der Lehrertisch steht immer gegenüber der Tür.</li>
 <li><b>Fenster an der Stirnseite:</b> Über den PC-Reihen an der Außenwand genügt ein hohes Lichtband, sonst blendet die tiefe Sonne.</li>
 <li><b>Schulnetz getrennt:</b> Die Übergabe liegt in einem eigenen Raum, Schüler arbeiten nur am Patch- und Lehrerschrank.</li>
@@ -87,8 +87,7 @@ const R=[[0,0],[0,14.9],[J,0],[J,14.9]].map(([x,z],i)=>['ifu'+(i+1),'Fachraum '+
 ['frei2','Freiarbeit am Serverraum','Freiarbeit',11.8,10.7,3.5,3.5,'frei','16 Plätze: zwei Tische in den Nischen und eine Theke am Serverraum. Licht über das Oberlicht.',[[24.2,10.7,3.5,3.5],[15.3,13,8.9,1.2]]],
 ['frei3','Freiarbeit West','Freiarbeit',0,12.7,I,2.2,'frei','8 Plätze am Fenster neben dem Westausgang. Bringt Tageslicht von der Seite in die Mitte.'],
 ['srv','Schülerserverraum','Server',15.3,6.4,8.9,6.6,'srv','SV1–8 und der große Patch- und Lehrerschrank stehen frei in zwei Reihen. Hinter jeder Reihe ist ein 95 cm breiter Gang, so kommst du auch von hinten an alle Schränke. In der Mitte der Arbeitstisch, 3,40 × 1,80 m.'],
-['wk','Werkstatt und Vorbereitung','Werkstatt',J,10.3,I,2.9,'neb','Werkbank und Regale, Fenster nach Osten, zwischen Fachraum 3 und 4.'],
-['lag','Lager und Laptopwagen','Lager',J,13.2,I,1.7,'neb','Langer, schmaler Raum für Laptopwagen und Regale, Tür direkt zur Mitte.'],
+['wk','Werkstatt und Lager','Werkstatt',J,10.3,I,4.6,'neb','Ein Raum für Werkstatt, Vorbereitung und Lager: Werkbank an der Nordwand, Arbeitstisch in der Mitte, Regale und Laptopwagen an der Südwand. Fenster nach Osten.'],
 ['vt','Verteilerraum Schulnetz','VT',21.5,0,2,4,'neb','Übergabe zum Schulnetz, abgeschlossen und nur für Lehrkräfte und IT-Betreuung. Liegt gegenüber dem Serverraum.'],
 ['team','Teamraum Lehrkräfte','Team',23.5,0,7.25,4,'neb','6 Arbeitsplätze, Glas zur Mitte.'],
 ['wc','WC und Technik','WC',I,0,9.25,4,'flur','Nur Platzhalter, nicht in der Raumsumme enthalten. Die Anzahl legt die Gesamtplanung fest.'],
@@ -143,7 +142,7 @@ for(let i=h0;i<B.length;i++)B[i][3]-=2;
 // Nebenräume
 b(WD,25.4,.7,1.1,3.6,.05,1.5);for(const t of[.6,1.8,3]){chair(25.4+t,.8);chair(25.4+t,2.9)}b(GR,30.1,0,.3,.5,1.8,2.2);
 for(let i=0;i<3;i++){b(W,9.6+i*1.2,0,.2,.06,1.6,1.5);b(W,14.3+i*1.2,0,.2,.06,1.6,1.5)}
-b(WD,33,.85,10.4,6.2,.06,.8);b(GR,33.1,0,10.5,6,.85,.6);b(GR,36.2,0,12.6,3,1.8,.5);
+b(WD,33,.85,10.4,6.2,.06,.8);b(GR,33.1,0,10.5,6,.85,.6);b(WD,34,.85,12.15,3,.06,1);b(GR,34.2,0,12.3,2.6,.85,.7);
 for(const x of[33,34.2,35.4])b(W,x,0,14.15,.9,1.05,.6);b(GR,36.6,0,14.3,2.7,1.8,.5);
 for(const x of[.4,7]){b(W,x,.7,13.2,1.4,.05,1.2);for(const t of[.3,.9]){chair(x-.12,13.2+t);chair(x+1.62,13.2+t)}}
 
@@ -151,7 +150,7 @@ for(const x of[.4,7]){b(W,x,.7,13.2,1.4,.05,1.2);for(const t of[.3,.9]){chair(x-
 const P=[[0,0,I,0,'w'],[I,0,J,0,'w',[[19.75,2]]],[J,0,L,0,'w'],[0,E,I,E,'w'],[I,E,J,E,'w',[[19.75,1.6]]],[J,E,L,E,'w'],
 [0,0,0,10.3,'s'],[0,10.3,0,14.9,'w',[[11.5,1.8]]],[0,14.9,0,E,'s'],[L,0,L,10.3,'s'],[L,10.3,L,14.9,'w'],[L,14.9,L,E,'s'],
 ...[I,J].flatMap(a=>[[a,0,a,4,'s'],[a,4,a,10.3,'w',[[9.2,1.1]]],[a,14.9,a,K,'w',[[15.7,1]]],[a,K,a,E,'s']]),
-[0,10.3,I,10.3,'s'],[0,14.9,I,14.9,'s'],[J,10.3,L,10.3,'s'],[J,14.9,L,14.9,'s'],[J,10.3,J,14.9,'s',[[11.8,1.2],[14.05,1.2]]],[J,13.2,L,13.2,'s'],
+[0,10.3,I,10.3,'s'],[0,14.9,I,14.9,'s'],[J,10.3,L,10.3,'s'],[J,14.9,L,14.9,'s'],[J,10.3,J,14.9,'s',[[12.6,1.4]]],
 [I,4,18,4,'s',[[11,1],[15.7,1]]],[21.5,4,23.5,4,'s',[[22.9,.9]]],[23.5,4,J,4,'g',[[24.4,1]]],[13.4,0,13.4,4,'s'],[18,0,18,4,'s'],[21.5,0,21.5,4,'s'],[23.5,0,23.5,4,'s'],
 [11.8,6.4,15.3,6.4,'g'],[15.3,6.4,24.2,6.4,'g',[[19.75,1.1]]],[24.2,6.4,27.7,6.4,'g'],
 [11.8,10.7,15.3,10.7,'g',[[14.6,1]]],[24.2,10.7,27.7,10.7,'g',[[24.9,1]]],[15.3,13,24.2,13,'g'],
@@ -165,7 +164,7 @@ const cut=p=>{const[x1,z1,x2,z2,k,d=[]]=p,v=x1==x2;let a=v?z1:x1,o=[];const e=v?
 // Infofeld und Raumliste
 const tell=r=>{$('#infot').innerHTML=r?`<b>${r[1]}</b> · ${de(area(r))} m²<p>${r[8]}</p>`:`<b>Überblick</b><p>${innerWidth<700?'Vorn im Modell liegt Westen, links Norden.':'Links im Modell liegt Westen, hinten Norden.'} Die Wände sind auf 1,60 m gekürzt, damit die Räume einsehbar bleiben.</p>`};
 tell();
-{const a=ids=>ids.reduce((s,i)=>s+area(by(i)),0),rows=[['4 große Fachräume','je 10,30 × 8,75 m = 90,1 m², 32 PCs an 16 Tischen à 1,60 m',a(['ifu1','ifu2','ifu3','ifu4'])],['Fachraum 5','8,00 × 8,75 m, 32 PCs an 16 Tischen à 1,60 m',a(['ifu5'])],['Kombiraum Klasse und Freiarbeit','14,00 × 8,75 m: Klassenteil 70 m² mit 32 Plätzen, Freiarbeit 52,5 m² mit 16 Plätzen',a(['kz','frei'])],['Freiarbeit am Serverraum','2 Nischen je 3,50 × 3,50 m, Theke 8,90 × 1,20 m, 16 Plätze',a(['frei2'])],['Freiarbeit West','8,75 × 2,20 m, 8 Plätze',a(['frei3'])],['2 Gruppenräume','je 3,50 × 4,30 m, 6 Plätze',a(['g1','g2'])],['Schülerserverraum','8,90 × 6,60 m, SV1–8, Patch- und Lehrerschrank',a(['srv'])],['Verteilerraum Schulnetz','2,00 × 4,00 m',a(['vt'])],['Werkstatt und Vorbereitung','8,75 × 2,90 m',a(['wk'])],['Lager und Laptopwagen','8,75 × 1,70 m',a(['lag'])],['Teamraum Lehrkräfte','7,25 × 4,00 m, 6 Arbeitsplätze',a(['team'])]],t=rows.reduce((s,r)=>s+r[2],0),
+{const a=ids=>ids.reduce((s,i)=>s+area(by(i)),0),rows=[['4 große Fachräume','je 10,30 × 8,75 m = 90,1 m², 32 PCs an 16 Tischen à 1,60 m',a(['ifu1','ifu2','ifu3','ifu4'])],['Fachraum 5','8,00 × 8,75 m, 32 PCs an 16 Tischen à 1,60 m',a(['ifu5'])],['Kombiraum Klasse und Freiarbeit','14,00 × 8,75 m: Klassenteil 70 m² mit 32 Plätzen, Freiarbeit 52,5 m² mit 16 Plätzen',a(['kz','frei'])],['Freiarbeit am Serverraum','2 Nischen je 3,50 × 3,50 m, Theke 8,90 × 1,20 m, 16 Plätze',a(['frei2'])],['Freiarbeit West','8,75 × 2,20 m, 8 Plätze',a(['frei3'])],['2 Gruppenräume','je 3,50 × 4,30 m, 6 Plätze',a(['g1','g2'])],['Schülerserverraum','8,90 × 6,60 m, SV1–8, Patch- und Lehrerschrank',a(['srv'])],['Verteilerraum Schulnetz','2,00 × 4,00 m',a(['vt'])],['Werkstatt und Lager','8,75 × 4,60 m, mit Laptopwagen',a(['wk'])],['Teamraum Lehrkräfte','7,25 × 4,00 m, 6 Arbeitsplätze',a(['team'])]],t=rows.reduce((s,r)=>s+r[2],0),
 all=L*E,wc=a(['wc']),li=(n,d,v)=>`<li><b>${n}</b><i>${de(v,1)} m²</i><span>${d}</span></li>`;
 $('#sumh').textContent=`Rund ${de(Math.round(t/10)*10)} m² Nutzfläche`;
 $('#list').innerHTML=rows.map(r=>li(...r)).join('')+`<li class="sum"><b>Nutzfläche</b><i>${de(t,1)} m²</i></li>`+li('Flure und Eingang','Rest der Grundfläche',all-t-wc)+li('WC und Technik','Platzhalter',wc)+`<li class="sum"><b>Grundfläche ohne Wände</b><i>${de(all,1)} m²</i></li>`;}
@@ -181,7 +180,7 @@ h+=`<path d="M0 0H-5.2M0 10.3H-5.2M0 12.7H-5.2" stroke="var(--ink)" stroke-width
 h+=tx(24.2,E+.85,'Kombiraum, zusammen 122,5 m²',.6,'font-weight="600"')+rect(11.9,13.1,15.7,3.2,'stroke="#12282c" stroke-width=".07" stroke-dasharray=".5 .3"');
 const lab=(x,z,t,a,s=.95)=>{const w=Math.max(t.length*s*.56,s*3.2)+.4;return rect(x-w/2,z-s*1.05,w,s*2.45,'rx=".15" fill="#fff" fill-opacity=".94"')+tx(x,z,t,s,'style="fill:#12282c;font-weight:600"')+tx(x,z+s*1.08,a,s*.9,'style="fill:#12282c"')};
 const one=(x,z,t,s)=>{const w=t.length*s*.53+.3;return rect(x-w/2,z-s*.68,w,s*1.36,'rx=".12" fill="#fff" fill-opacity=".95"')+tx(x,z+s*.34,t,s,'style="fill:#12282c;font-weight:600"')};
-const at={kz:[26.9,K+4.475,.62],frei:[19.75,19.5,.56],frei2:[19.75,14.6,.6],frei3:[4.42,13.8,.5],srv:[19.75,7.2,.56],wc:[11.1,2.7,.56],ein:[19.75,2.4,.62]};
+const at={wk:[35.1,13.65,.56],kz:[26.9,K+4.475,.62],frei:[19.75,19.5,.56],frei2:[19.75,14.6,.6],frei3:[4.42,13.8,.5],srv:[19.75,7.2,.56],wc:[11.1,2.7,.56],ein:[19.75,2.4,.62]};
 for(const r of R){const c=r[3]+r[5]/2,m=r[4]+r[6]/2,q=de(area(r))+' m²',u=r[0]=='ifu5'?[13.35,17.45,.54]:r[7]=='ifu'?[c,r[4]>9?Z-3.8:A+3.8,.6]:at[r[0]];
  if(u)h+=one(u[0],u[1],(r[0]=='srv'?'Serverraum':r[0]=='wc'?'WC':r[0]=='kz'?'Klassenteil':r[0]=='frei'||r[0]=='frei3'?'Freiarbeit':r[1])+(r[0]=='ein'?'':', '+q),u[2]);else h+=lab(c,m,r[0]=='team'?'Teamraum':r[2],q,r[5]<3?.5:.62)}
 h+=tx(19.75,15.95,'Flur, darüber Oberlicht',.58,'style="fill:#12282c"')+tx(4.4,11.75,'Ausgang',.7,'style="fill:#12282c"');
@@ -213,7 +212,7 @@ const g0=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.
 const sp=[],label=(r,g)=>{const c=document.createElement('canvas'),q=c.getContext('2d'),F='600 44px Barlow,system-ui,sans-serif';q.font=F;c.width=q.measureText(r[2]).width+36;c.height=64;q.font=F;q.fillStyle='#0a343b';q.fillRect(0,0,c.width,64);q.fillStyle='#fff';q.textBaseline='middle';q.fillText(r[2],18,34);
  const t=new T.CanvasTexture(c);t.minFilter=T.LinearFilter;t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,sizeAttenuation:false,depthTest:false}));s.userData={a:c.width/64,r};s.position.set(r[3]+r[5]/2,2.6,r[0]=='srv'?6.6:r[4]+r[6]/2);g.add(s);sp.push(s)};
 const ct=new T.OrbitControls(cam,re.domElement);ct.maxPolarAngle=1.42;ct.minDistance=5;ct.maxDistance=170;
-let due=0;const draw=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const far=cam.position.distanceTo(ct.target)>50;sp.forEach(s=>s.visible=!far||!['lag','wk','team','g1','g2','ein','vt','frei2','frei3'].includes(s.userData.r[0]));re.render(sc,cam)})};ct.addEventListener('change',draw);
+let due=0;const draw=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;const far=cam.position.distanceTo(ct.target)>50;sp.forEach(s=>s.visible=!far||!['wk','team','g1','g2','ein','vt','frei2','frei3'].includes(s.userData.r[0]));re.render(sc,cam)})};ct.addEventListener('change',draw);
 let fly=0;const go=(p,t)=>{cancelAnimationFrame(fly);const a=cam.position.clone(),e=ct.target.clone(),P1=new T.Vector3(...p),T1=new T.Vector3(...t),n=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700,t0=performance.now();
  const f=now=>{let k=Math.min(1,Math.max(0,(now-t0)/n));if(n==1)k=1;const s=k*k*(3-2*k);cam.position.lerpVectors(a,P1,s);ct.target.lerpVectors(e,T1,s);ct.update();draw();if(k<1)fly=requestAnimationFrame(f)};f(t0)};
 ct.addEventListener('start',()=>cancelAnimationFrame(fly));
